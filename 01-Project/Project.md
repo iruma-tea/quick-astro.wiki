@@ -12,3 +12,8 @@ OK to proceed? (y)
 ・ Install dependencies? 依存ライブラリをインストールするか： Yes
 ・ Initialize a new git repository? Gitリポジトリを初期化するか: Yes
 ```
+
+## 1.2. プロジェクトの実行
+```
+コマンド: npm start
+```
