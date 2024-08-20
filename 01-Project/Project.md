@@ -72,3 +72,85 @@ shusuke@DESKTOP-B5NDNS0:~/work_js/quick-astro$ npx astro add tailwind
    success  Added the following integration to your project:
   - @astrojs/tailwind
 ```
+
+## 1.5. Reactとの連携
+```
+[導入コマンド]
+npx astro add react
+```
+```
+[実行結果]
+shusuke@DESKTOP-B5NDNS0:~/work_js/quick-astro$ npx astro add react
+✔ Resolving packages...
+
+  Astro will run the following command:
+  If you skip this step, you can always run it yourself later
+
+ ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │ npm install @astrojs/react@^3.6.2 @types/react@^18.3.3 @types/react-dom@^18.3.0 react@^18.3.1 react-dom@^18.3.1  │
+ ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+✔ Continue? … yes
+✔ Installing dependencies...
+
+  Astro will make the following changes to your config file:
+
+ ╭ astro.config.mjs ─────────────────────────────╮
+ │ import { defineConfig } from 'astro/config';  │
+ │ import tailwind from "@astrojs/tailwind";     │
+ │                                               │
+ │ import react from "@astrojs/react";           │
+ │                                               │
+ │ // https://astro.build/config                 │
+ │ export default defineConfig({                 │
+ │   integrations: [tailwind(), react()]         │
+ │ });                                           │
+ ╰───────────────────────────────────────────────╯
+
+✔ Continue? … yes
+  
+   success  Added the following integration to your project:
+  - @astrojs/react
+
+  Astro will make the following changes to your tsconfig.json:
+
+ ╭ tsconfig.json ──────────────────────────╮
+ │ {                                       │
+ │   "extends": "astro/tsconfigs/strict",  │
+ │   "compilerOptions": {                  │
+ │     "baseUrl": ".",                     │
+ │     "paths": {                          │
+ │       "@layouts/*": [                   │
+ │         "src/layouts/*"                 │
+ │       ],                                │
+ │       "@components/*": [                │
+ │         "src/components/*"              │
+ │       ],                                │
+ │       "@assets/*": [                    │
+ │         "src/assets/*"                  │
+ │       ]                                 │
+ │     },                                  │
+ │     "jsx": "react-jsx",                 │
+ │     "jsxImportSource": "react"          │
+ │   }                                     │
+ │ }                                       │
+ ╰─────────────────────────────────────────╯
+
+✔ Continue? … yes
+  
+   success  Successfully updated TypeScript settings
+```
+
+### 1.5.1. Astro アイランド
+Astroでは最大限ページを静的に生成(表示)することで、パフォーマンスを確保しつつ、必要な領域でのクライアントコードを有効にすることができる。   
+このようなAstroの性質を**Astro アイランド**という。   
+そのAstroアイランドを有効にするのが、client:xxxxx属性の役割です。  
+
+|属性|意味|
+|:---|:---|
+|client:load|ページロード時に即座に|
+|client:idle|ページロードが終了し、アイドル状態になったとき|
+|client:visible|コンポーネントが表示領域に入ったとき|
+
+コンポーネントの優先順位(=即座に有効にする必要があるか)に応じて、    
+load > idle > visibleの順で利用する。   
