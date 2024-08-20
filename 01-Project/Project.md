@@ -25,3 +25,50 @@ import 命令を利用する場合には、Astroが内部的にコンパイル�
 ```
 npm install sass
 ```
+
+## 1.4. Tailwind CSSの導入
+AstroではTailwindをプロジェクトに導入(統合)するためのしくみを標準的に備えている。　　　
+@astrojs/tailwindインテグレーションです。インテグレーションとは大雑把に動作に必要な パッケージを   
+まとめて導入すると共に関連する設定まで提供してくれるAstroプラグインです。
+
+```
+[導入コマンド]
+npx astro add tailwind
+```
+```
+[コマンド結果]
+shusuke@DESKTOP-B5NDNS0:~/work_js/quick-astro$ npx astro add tailwind
+✔ Resolving packages...
+
+  Astro will run the following command:
+  If you skip this step, you can always run it yourself later
+
+ ╭───────────────────────────────────────────────────────────╮
+ │ npm install @astrojs/tailwind@^5.1.0 tailwindcss@^3.4.10  │
+ ╰───────────────────────────────────────────────────────────╯
+
+✔ Continue? … yes
+✔ Installing dependencies...
+
+  Astro will generate a minimal ./tailwind.config.mjs file.
+
+✔ Continue? … yes
+
+  Astro will make the following changes to your config file:
+
+ ╭ astro.config.mjs ─────────────────────────────╮
+ │ import { defineConfig } from 'astro/config';  │
+ │                                               │
+ │ import tailwind from "@astrojs/tailwind";     │
+ │                                               │
+ │ // https://astro.build/config                 │
+ │ export default defineConfig({                 │
+ │   integrations: [tailwind()]                  │
+ │ });                                           │
+ ╰───────────────────────────────────────────────╯
+
+✔ Continue? … yes
+  
+   success  Added the following integration to your project:
+  - @astrojs/tailwind
+```
